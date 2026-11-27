@@ -88,7 +88,7 @@ class ModelPlayer extends Model
         }
     }
 
-    public function findByPseudo(string $pseudo): array | bool
+    public function findByPseudo(): array | bool
     {
         try {
             $stmt = $this->getBdd()->prepare('SELECT p.id_player, p.pseudo, p.score, p.id_team, t.team 

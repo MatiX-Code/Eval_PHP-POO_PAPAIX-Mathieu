@@ -9,7 +9,11 @@ class Model
     public function __construct()
     {
         $this->bdd = new PDO(
-            'mysql:host=localhost;dbname=supergame','root','',
+            'mysql:host=' . $_ENV['dbhost']
+                . ';dbname=' . $_ENV['dbname'] . ';charset=utf8mb4',
+            $_ENV['login'],
+            $_ENV['password'],
+
             [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
         );
     }
